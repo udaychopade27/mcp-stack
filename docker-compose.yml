@@ -1,0 +1,13 @@
+version: '3'
+services:  
+  mcp-grafana:
+    image: mcp/grafana:latest # The official Grafana MCP server image
+    container_name: mcp-grafana
+    # Expose port 8000 for client (VS Code) access via Windows/WSL bridge
+    ports:
+      - "8000:8000" 
+    environment:
+      # IMPORTANT: Use the internal Docker service name, NOT localhost
+      - GRAFANA_URL=<grafana service url here> 
+      # Replace this placeholder with your actual Service Account Token
+      - GRAFANA_SERVICE_ACCOUNT_TOKEN=<grafana service account token here> 
